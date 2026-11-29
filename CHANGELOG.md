@@ -11,6 +11,19 @@ Template for a new entry:
 ### Database (migrations to run)
 ```
 
+## 2026-11-29 · MCP server and consent page (slices 2–3)
+
+### Added
+
+- **MCP endpoint** at `/api/mcp` with four read-only tools for Claude: `get_my_tracks`, `get_topics`, `get_weak_spots`, `get_topic_content`. Every request needs a sign-in token and runs as that user, so row-level security applies.
+- `/.well-known/oauth-protected-resource` tells Claude to sign in through the project's Supabase Auth.
+- **"Allow Claude?" page** (`/oauth/consent`) to approve or deny an app's request to use your account.
+
+### Fixed
+
+- Signing in from a link now returns to the full address, including its `?…` part.
+- The "return to this page after sign-in" check now also refuses `/\…` addresses, which browsers treat as another website.
+
 ## 2026-11-29 · Topic pages (MCP plan, slice 1)
 
 ### Added

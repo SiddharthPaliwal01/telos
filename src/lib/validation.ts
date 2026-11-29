@@ -47,6 +47,20 @@ export function textList(value: unknown, { maxItems = 40, maxLength = 60 } = {})
     .slice(0, maxItems);
 }
 
+/**
+ * A path on this site to send the user to after signing in, like "/prepare?track=ssc-cgl".
+ * Anything that could lead to another website becomes `fallback`. Browsers read "//evil.com"
+ * and "/\evil.com" as other sites, so both are refused.
+ */
+export function localPath(value: unknown, fallback = '/dashboard'): string {
+  return typeof value === 'string' &&
+    value.startsWith('/') &&
+    !value.startsWith('//') &&
+    !value.includes('\\')
+    ? value
+    : fallback;
+}
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** A database id (UUID), lower-cased, or `null`. Check ids from URLs before querying with them. */

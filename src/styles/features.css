@@ -632,3 +632,25 @@ a.name:hover {
   border-top: 1px dashed var(--border);
   white-space: pre-line;
 }
+
+/* ---------- OAuth consent ("Allow Claude?") ---------- */
+.consent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.consent-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.consent-list .ico {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--accent);
+}

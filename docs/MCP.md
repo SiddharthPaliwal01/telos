@@ -154,6 +154,11 @@ it doesn't depend on slice 0.
   user counts toward monthly active users.
 - **Open registration:** dynamic client registration lets any MCP client _ask_ to connect. Nothing happens
   without a signed-in user approving on the consent page, and sign-in is limited by `ALLOWED_EMAILS`.
+- **Token reach:** the OAuth token is a normal user token, so outside our tools it could do anything the
+  user can through Supabase's API (still only their own rows). Later, tighten RLS for tokens that carry a
+  `client_id` claim (for example, allow inserting into `content_units` but no deletes elsewhere).
+- **Spec drift:** the 2026-07-28 MCP spec prefers Client ID Metadata Documents over dynamic client
+  registration. Supabase supports registration today; check Claude still connects if that changes.
 - **Quality:** Claude might still get facts wrong. Notes start as `draft` and every fact links to its source,
   so you can check before trusting.
 - **Public version (later):** content written by one user's Claude stays private to that user. Sharing it

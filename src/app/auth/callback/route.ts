@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import type { EmailOtpType } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
+import { localPath } from '@/lib/validation';
 
 /**
  * The link in the sign-in email lands here. We swap the one-time code in the URL
@@ -8,8 +9,7 @@ import { createClient } from '@/lib/supabase/server';
  */
 export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
-  const nextParam = params.get('next') ?? '/dashboard';
-  const next = nextParam.startsWith('/') && !nextParam.startsWith('//') ? nextParam : '/dashboard';
+  const next = localPath(params.get('next'));
 
   const supabase = await createClient();
   const code = params.get('code');

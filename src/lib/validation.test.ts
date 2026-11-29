@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   httpUrl,
+  localPath,
   isoDate,
   numberInRange,
   oneOf,
@@ -72,5 +73,21 @@ describe('uuid', () => {
     );
     expect(uuid('not-an-id')).toBeNull();
     expect(uuid("1' or '1'='1")).toBeNull();
+  });
+});
+
+describe('localPath', () => {
+  it('keeps paths on this site, including their query string', () => {
+    expect(localPath('/prepare?track=ssc-cgl')).toBe('/prepare?track=ssc-cgl');
+    expect(localPath('/oauth/consent?authorization_id=abc')).toBe(
+      '/oauth/consent?authorization_id=abc',
+    );
+  });
+
+  it('refuses anything that could lead to another website', () => {
+    expect(localPath('https://evil.com')).toBe('/dashboard');
+    expect(localPath('//evil.com')).toBe('/dashboard');
+    expect(localPath('/\\evil.com')).toBe('/dashboard');
+    expect(localPath(undefined, '/login')).toBe('/login');
   });
 });

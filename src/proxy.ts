@@ -26,7 +26,9 @@ export async function proxy(request: NextRequest) {
   const { response, userId } = await updateSession(request);
 
   if (!userId && !isPublicPath(path)) {
-    const next = path === '/' ? '' : `?next=${encodeURIComponent(path)}`;
+    // Keep the query string too: the Claude consent page needs its ?authorization_id=… back.
+    const wanted = path + request.nextUrl.search;
+    const next = path === '/' ? '' : `?next=${encodeURIComponent(wanted)}`;
     return redirectWithCookies(request, response, `/login${next}`);
   }
   if (userId && ['/', '/login', '/setup'].includes(path)) {
@@ -37,7 +39,9 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Skip static files and images: they don't need a session check.
+  // Also skip the MCP endpoint and /.well-known: Claude signs in with a token, not cookies,
+  // and those routes answer "401, sign in here" themselves instead of redirecting to /login.
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|api/mcp|\\.well-known|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
   ],
 };
