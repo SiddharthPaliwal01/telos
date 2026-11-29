@@ -6,6 +6,7 @@ import { Icon } from '@/components/ui/Icon';
 import { PageHead } from '@/components/ui/PageHead';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { reveal } from '@/components/ui/reveal';
+import { countContentByTopic } from '@/features/content/queries';
 import { PlanSummary } from '@/features/prepare/components/PlanSummary';
 import { TopicList } from '@/features/prepare/components/TopicList';
 import { TrackTabs } from '@/features/prepare/components/TrackTabs';
@@ -57,7 +58,11 @@ async function Prepare({ searchParams }: { searchParams: SearchParams }) {
   }
 
   const current = myTracks.find((t) => t.track.slug === wantedSlug) ?? myTracks[0];
-  const [topics, progress] = await Promise.all([getTopics([current.track_id]), getTopicProgress()]);
+  const [topics, progress, contentCounts] = await Promise.all([
+    getTopics([current.track_id]),
+    getTopicProgress(),
+    countContentByTopic(),
+  ]);
   const syllabus = buildSyllabus(topics);
   const statusOf = (topicId: string): TopicStatus => progress.get(topicId) ?? 'not_started';
   const allTopics = syllabus.flatMap((section) => section.topics);
@@ -115,6 +120,7 @@ async function Prepare({ searchParams }: { searchParams: SearchParams }) {
             initialStatus={Object.fromEntries(
               allTopics.map((topic) => [topic.id, statusOf(topic.id)]),
             )}
+            contentCounts={Object.fromEntries(contentCounts)}
           />
         </section>
 

@@ -47,6 +47,13 @@ export function textList(value: unknown, { maxItems = 40, maxLength = 60 } = {})
     .slice(0, maxItems);
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** A database id (UUID), lower-cased, or `null`. Check ids from URLs before querying with them. */
+export function uuid(value: unknown): string | null {
+  return typeof value === 'string' && UUID.test(value) ? value.toLowerCase() : null;
+}
+
 /** `value` if it's one of `allowed`, otherwise `null`. */
 export function oneOf<T extends string>(value: unknown, allowed: readonly T[]): T | null {
   return allowed.includes(value as T) ? (value as T) : null;

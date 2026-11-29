@@ -2,13 +2,26 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Suspense, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { NAV_ROUTES, isActiveRoute } from './nav-routes';
 
 /** Sidebar links with a highlight that slides to the current page. */
 export function SidebarNav() {
-  const pathname = usePathname();
+  // On pages with an unknown part in the URL (like /prepare/topic/[id]) the path isn't known
+  // while building, so Next.js needs a fallback: the same links, none highlighted yet.
+  return (
+    <Suspense fallback={<SidebarLinks pathname="" />}>
+      <CurrentSidebarLinks />
+    </Suspense>
+  );
+}
+
+function CurrentSidebarLinks() {
+  return <SidebarLinks pathname={usePathname()} />;
+}
+
+function SidebarLinks({ pathname }: { pathname: string }) {
   const navRef = useRef<HTMLElement>(null);
   const [indicator, setIndicator] = useState<CSSProperties>({ opacity: 0 });
 

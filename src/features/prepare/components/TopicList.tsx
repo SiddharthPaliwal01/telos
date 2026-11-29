@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { useToast } from '@/components/ui/Toast';
 import { useAction } from '@/hooks/use-action';
@@ -13,10 +14,15 @@ const STATUS_BUTTONS: [TopicStatus, string][] = [
   ['done', 'Done'],
 ];
 
-type Props = { sections: SyllabusSection[]; initialStatus: Record<string, TopicStatus> };
+type Props = {
+  sections: SyllabusSection[];
+  initialStatus: Record<string, TopicStatus>;
+  /** topic id → how many notes and questions are saved for it */
+  contentCounts: Record<string, number>;
+};
 
-/** The syllabus with To do / Learning / Done buttons on every topic. */
-export function TopicList({ sections, initialStatus }: Props) {
+/** The syllabus with To do / Learning / Done buttons on every topic. Names open the topic. */
+export function TopicList({ sections, initialStatus, contentCounts }: Props) {
   const [status, setStatus] = useState(initialStatus);
   const { run } = useAction();
   const toast = useToast();
@@ -55,7 +61,12 @@ export function TopicList({ sections, initialStatus }: Props) {
               const current = status[topic.id] ?? 'not_started';
               return (
                 <div key={topic.id} className={`topic-row ${current === 'done' ? 'done' : ''}`}>
-                  <span className="name">{topic.name}</span>
+                  <Link className="name" href={`/prepare/topic/${topic.id}`}>
+                    {topic.name}
+                    {contentCounts[topic.id] > 0 && (
+                      <span className="badge info">{contentCounts[topic.id]}</span>
+                    )}
+                  </Link>
                   <span className="tri" role="group" aria-label={`Progress for ${topic.name}`}>
                     {STATUS_BUTTONS.map(([value, label]) => (
                       <button

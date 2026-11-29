@@ -25,6 +25,7 @@ const ICONS: Record<string, string> = {
   rupee: '<path d="M6 4h12M6 8.5h12M9.5 4c5 0 5 9 0 9H6l8 7"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   arrow: '<path d="M7 17 17 7M8 7h9v9"/>',
+  back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   external:
     '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',

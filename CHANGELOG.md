@@ -11,6 +11,23 @@ Template for a new entry:
 ### Database (migrations to run)
 ```
 
+## 2026-11-29 · Topic pages (MCP plan, slice 1)
+
+### Added
+
+- **Topic pages** (`/prepare/topic/<id>`): click any topic on Prepare to see its notes and practice questions. Notes render from markdown with a numbered list of sources; questions have a practice mode that shows the right answer, the explanation and the source.
+- Each note and question starts as **Draft** and can be marked **Reviewed** once you've checked it, or deleted (with Undo).
+- Topics on Prepare show how many notes and questions they have.
+- `docs/MCP.md`: the plan for connecting your own Claude.
+
+### Fixed
+
+- The sidebar, tab bar and top-bar title no longer block the build on pages with an id in the address.
+
+### Database (migrations to run)
+
+- `20261129000000_content_units.sql`: the table for notes and questions.
+
 ## 2026-11-29
 
 ### Changed

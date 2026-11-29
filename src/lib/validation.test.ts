@@ -8,6 +8,7 @@ import {
   splitComma,
   text,
   textList,
+  uuid,
 } from './validation';
 
 describe('text', () => {
@@ -61,5 +62,15 @@ describe('parseEventLines', () => {
       { date: '2026-12-20', label: 'Admit card' },
       { date: '2027-01-05', label: 'Event' },
     ]);
+  });
+});
+
+describe('uuid', () => {
+  it('accepts database ids and rejects anything else', () => {
+    expect(uuid('3F2504E0-4F89-11D3-9A0C-0305E82C3301')).toBe(
+      '3f2504e0-4f89-11d3-9a0c-0305e82c3301',
+    );
+    expect(uuid('not-an-id')).toBeNull();
+    expect(uuid("1' or '1'='1")).toBeNull();
   });
 });

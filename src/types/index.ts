@@ -184,5 +184,48 @@ export interface ErrorEntry {
   created_at: string;
 }
 
+// ---------------------------------------------------------------------------
+// Study content: notes and practice questions, always with sources
+// ---------------------------------------------------------------------------
+
+/** Where a fact came from. `quote` is a short passage that supports it. */
+export interface Source {
+  url: string;
+  title: string;
+  quote?: string;
+}
+
+export interface NoteBody {
+  markdown: string;
+}
+
+/** A multiple-choice question. `answer` is the index (0–3) of the correct option. */
+export interface McqBody {
+  question: string;
+  options: string[];
+  answer: number;
+  explanation: string;
+}
+
+export type ContentStatus = 'draft' | 'reviewed';
+
+interface ContentBase {
+  id: string;
+  user_id: string;
+  topic_id: string;
+  title: string;
+  sources: Source[];
+  status: ContentStatus;
+  created_by: string;
+  created_at: string;
+}
+
+/**
+ * One row of `content_units`. The `type` field tells TypeScript which `body` shape it has
+ * (a "discriminated union"): check `unit.type === 'note'` and `unit.body.markdown` is known.
+ */
+export type ContentUnit =
+  (ContentBase & { type: 'note'; body: NoteBody }) | (ContentBase & { type: 'mcq'; body: McqBody });
+
 /** What every Server Action returns: `error` is set when something went wrong. */
 export type ActionResult<T = object> = { error?: string } & Partial<T>;
